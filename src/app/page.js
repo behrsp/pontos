@@ -107,6 +107,18 @@ export default function Home() {
     fetchData();
   }, []);
 
+  // Lock body scroll when any modal is open
+  useEffect(() => {
+    if (isFormOpen || isReaderOpen || isCoverModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isFormOpen, isReaderOpen, isCoverModalOpen]);
+
   // Handle Point Form submit (Add or Edit)
   const handleFormSubmit = async (formData) => {
     try {

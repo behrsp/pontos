@@ -48,11 +48,17 @@
   padding: 0;
 }
 
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   font-family: var(--font-sans);
   min-height: 100vh;
+  max-width: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -502,8 +508,9 @@ body {
 
 @media (max-width: 768px) {
   .modal-backdrop {
-    padding: 0;
-    align-items: flex-end; /* Drawer slide-up on mobile */
+    padding: 1rem;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -522,9 +529,9 @@ body {
 
 @media (max-width: 768px) {
   .modal-content {
-    max-height: 95vh;
-    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
-    animation: drawerSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    border-radius: var(--border-radius-lg);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
